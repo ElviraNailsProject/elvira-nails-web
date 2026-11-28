@@ -1,10 +1,7 @@
 export const siteHeaderConfig = {
   brand: {
     logo: {
-      src: "/logo.svg",
       alt: "Elvira",
-      width: 2170,
-      height: 725,
       href: "/",
     },
 
@@ -41,6 +38,10 @@ export const siteHeaderConfig = {
     {
       label: "Contact",
       href: "/contact",
+    },
+    {
+      label: "Promo",
+      href: "/promotions",
     },
   ],
 
