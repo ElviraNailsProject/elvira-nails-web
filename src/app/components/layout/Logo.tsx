@@ -2,17 +2,17 @@ type LogoProps = {
   className?: string;
 };
 
-export default function Logo({ className }: LogoProps) {
+export default function Logo({ className = "" }: LogoProps) {
   return (
-    <svg
-      viewBox="0 0 160 40"
-      role="img"
-      aria-label="Elvira"
-      className={className}
-      fill="currentColor"
-    >
-      {/* замени на реальный path из твоего SVG-файла */}
-      <path d="/public/logo.svg" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className={[
+        "block bg-current",
+        "mask-[url('/logotip.svg')] mask-no-repeat mask-center mask-contain",
+        "[-webkit-mask-image:url('/logotip.svg')]",
+        "[-webkit-mask-repeat:no-repeat] [-webkit-mask-position:center] [-webkit-mask-size:contain]",
+        className,
+      ].join(" ")}
+    />
   );
 }

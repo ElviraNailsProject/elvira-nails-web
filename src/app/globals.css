@@ -17,6 +17,30 @@
   --breakpoint-desktop: 1250px;
 }
 
+/* ──────────────────────────────────────────────────────────────
+   Цвета хедера. Меняются в одном месте — во всём Header.tsx
+   применяются автоматически (text-header-ink, bg-header-cta-bg…).
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Логотип и текст на прозрачном хедере (поверх hero-фото) */
+  --color-header-on-photo: #dcc8ae;
+  --color-header-on-photo-strong: #e0c8ae;
+
+  /* Логотип и текст на кремовой подложке (после скролла / в меню) */
+  --color-header-ink: #4a3a32;
+
+  /* Активный пункт меню и hover */
+  --color-header-accent: #c9a5a0;
+
+  /* Кнопка CTA */
+  --color-header-cta-bg: #574840;
+  --color-header-cta-bg-hover: #3f332d;
+  --color-header-cta-text: #fcf8f3;
+
+  /* Подложка «застывшего» хедера */
+  --color-header-solid-bg: #f7f0e8;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
