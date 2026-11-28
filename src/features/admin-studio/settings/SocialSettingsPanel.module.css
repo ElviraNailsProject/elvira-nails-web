@@ -1,0 +1,87 @@
+.socials {
+  padding: 8px 24px 16px;
+}
+
+.socialRow {
+  display: grid;
+  grid-template-columns: 42px 122px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  min-height: 66.4px;
+  padding: 12px 0;
+  border-bottom: 1px solid #efe7e0;
+  font-size: 13px;
+}
+
+.socialIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1d4c9;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.inactive {
+  opacity: 0.7;
+}
+
+@media (max-width: 1249px) {
+  .socials {
+    padding: 6px 18px 18px;
+  }
+
+  .socialIcon {
+    display: none;
+  }
+
+  .socialRow {
+    grid-template-columns: 110px minmax(0, 1fr) 48px;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 0;
+    border-top: 1px solid #efe7e0;
+    font-size: 14px;
+  }
+
+  .socialRow:last-child {
+    padding-bottom: 0;
+  }
+
+  .socialRow.inactive {
+    opacity: 1;
+  }
+
+  .inactive input {
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 639px) {
+  .socials {
+    padding-inline: 16px;
+    padding-bottom: 16px;
+  }
+
+  .socialRow {
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .socialRow label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .socialRow > button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .socialRow input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { siteHeaderConfig } from "@/config/site";
 import Logo from "./Logo";
 import LanguageSwitcher, { type LocaleCode } from "./LanguageSwitcher";
@@ -20,11 +20,12 @@ function getBrandDescriptor(pathname: string): string {
   return siteHeaderConfig.brand.descriptors.home;
 }
 
-export default function Header() {
+export default function Header({ adminLink }: { adminLink?: ReactNode }) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const menuTrigger = useRef<HTMLButtonElement | null>(null);
 
   const locale = useLocale();
   const handleLocaleChange = (next: LocaleCode) => {
@@ -49,7 +50,10 @@ export default function Header() {
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        menuTrigger.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -143,6 +147,7 @@ export default function Header() {
 
         {/* CTA + language + burger */}
         <div className="flex flex-1 items-center justify-end gap-4">
+          {adminLink}
           <LanguageSwitcher
             current={locale}
             onChange={handleLocaleChange}
@@ -164,7 +169,10 @@ export default function Header() {
 
           <button
             type="button"
-            onClick={() => setIsMenuOpen((v) => !v)}
+            onClick={(event) => {
+              menuTrigger.current = event.currentTarget;
+              setIsMenuOpen((v) => !v);
+            }}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
@@ -229,6 +237,43 @@ export default function Header() {
 
           <button
             type="button"
+            onClick={(event) => {
+              menuTrigger.current = event.currentTarget;
+              setIsMenuOpen((v) => !v);
+            }}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+            className="-mr-2 inline-flex h-10 w-10 items-center justify-center text-[#4A3A32]"
+          >
+            <span className="relative block h-4 w-6">
+              <span
+                className={[
+                  "absolute left-0 block h-px w-6 bg-current",
+                  "transition-all duration-300 ease-out",
+                  isMenuOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "absolute left-0 top-1/2 block h-px w-6 -translate-y-1/2 bg-current",
+                  "transition-opacity duration-200 ease-out",
+                  isMenuOpen ? "opacity-0" : "opacity-100",
+                ].join(" ")}
+              />
+              <span
+                className={[
+                  "absolute left-0 block h-px w-6 bg-current",
+                  "transition-all duration-300 ease-out",
+                  isMenuOpen
+                    ? "top-1/2 -translate-y-1/2 -rotate-45"
+                    : "bottom-0",
+                ].join(" ")}
+              />
+            </span>
+          </button>
+          <button
+            type="button"
             onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -270,6 +315,7 @@ export default function Header() {
       {/* Выпадающее меню */}
       <div
         id="mobile-nav"
+        inert={!isMenuOpen}
         className={[
           "desktop:hidden overflow-hidden",
           "transition-[max-height,opacity] duration-300 ease-out",
@@ -306,6 +352,10 @@ export default function Header() {
               );
             })}
           </ul>
+
+          {adminLink ? (
+            <div className="mt-4 tablet:hidden">{adminLink}</div>
+          ) : null}
 
           <Link
             href={siteHeaderConfig.primaryCta.href}

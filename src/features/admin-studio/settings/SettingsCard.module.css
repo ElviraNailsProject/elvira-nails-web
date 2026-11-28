@@ -1,0 +1,98 @@
+.card {
+  border: 1px solid #e7dcd2;
+  border-radius: 10px;
+  background: #fcfaf7;
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ede3da;
+}
+
+.cardHeader h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 500;
+  color: #4a342b;
+}
+
+.cardHeader p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 15px;
+  color: #7a6458;
+}
+
+.cardIcon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e7df;
+}
+
+.compact {
+  padding: 20px 24px 24px;
+}
+
+.compactHeader h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 500;
+  color: #4a342b;
+}
+
+@media (max-width: 1249px) {
+  .card {
+    border-radius: 12px;
+  }
+
+  .cardHeader {
+    min-height: 0;
+    padding: 18px 18px 0;
+    border-bottom: 0;
+  }
+
+  .cardIcon {
+    display: none;
+  }
+
+  .cardHeader h2 {
+    margin-bottom: 3px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .cardHeader p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .compact {
+    padding: 18px;
+  }
+
+  .compactHeader h2 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 639px) {
+  .cardHeader {
+    padding: 16px 16px 0;
+  }
+
+  .compact {
+    padding: 16px;
+  }
+}
