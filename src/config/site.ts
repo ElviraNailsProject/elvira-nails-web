@@ -9,8 +9,8 @@ export const siteHeaderConfig = {
       home: "NAIL STUDIO & EDUCATION - LEIDERDORP",
 
       // Exact Instagram names will be added later.
-      services: "",
-      training: "",
+      services: "ELYANAILS95",
+      education: "MANI_MENTOR",
     },
   },
 
@@ -20,8 +20,8 @@ export const siteHeaderConfig = {
       href: "/",
     },
     {
-      label: "Training",
-      href: "/training",
+      label: "education",
+      href: "/education",
     },
     {
       label: "About",
@@ -46,8 +46,8 @@ export const siteHeaderConfig = {
   ],
 
   primaryCta: {
-    label: "Start Training",
-    href: "/training",
+    label: "Start Education",
+    href: "/education",
   },
 } as const;
 
@@ -63,12 +63,12 @@ export const siteHeroConfig = {
   },
 
   primaryCta: {
-    label: "Start Your Training",
-    href: "/training",
+    label: "Start Your Education",
+    href: "/education",
   },
   secondaryCta: {
-    label: "Explore the Course",
-    href: "/training",
+    label: "Explore the Program",
+    href: "/education",
   },
   tertiaryCta: {
     label: "Book a Manicure / Pedicure",
@@ -85,8 +85,8 @@ export const siteEducationConfig = {
   secondParagraph:
     "Every course is one-to-one, unhurried, and centered around your hands. You leave with real skill, a professional starter kit, and continued mentorship as you take on your first clients.",
   primaryCta: {
-    label: "View Training Program",
-    href: "/training",
+    label: "View Education Program",
+    href: "/education",
   },
   secondaryCta: {
     label: "Meet Elvira →",

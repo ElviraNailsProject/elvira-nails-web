@@ -16,7 +16,7 @@ export default function Hero() {
             media="(min-width: 768px)"
             srcSet={siteHeroConfig.background.tablet}
           />
-          { }
+          {}
           <img
             src={siteHeroConfig.background.mobile}
             alt=""
@@ -30,11 +30,11 @@ export default function Hero() {
 
       {/* Content — bottom-left */}
       <div className="relative z-10 flex w-full flex-col items-start px-6 pb-16 tablet:px-10 tablet:pb-20 desktop:px-16 desktop:pb-25">
-        <h1 className="max-w-3xl font-serif text-[40px] leading-[1.08] tracking-[-0.01em] text-[#FCF8F3] tablet:text-[52px] desktop:text-[64px]">
+        <h1 className="max-w-3xl font-serif text-[40px] leading-[1.08] tracking-[-0.01em] text-header-cta-text tablet:text-[52px] desktop:text-[64px]">
           {siteHeroConfig.title}
         </h1>
 
-        <p className="mt-8 max-w-xl font-sans text-[15px] leading-relaxed text-[#FCF8F3] tablet:text-base">
+        <p className="mt-8 max-w-xl font-sans text-[15px] leading-relaxed text-header-cta-text tablet:text-base">
           {siteHeroConfig.subtitle}
         </p>
 
@@ -43,11 +43,11 @@ export default function Hero() {
             href={siteHeroConfig.primaryCta.href}
             className={[
               "inline-flex items-center justify-center rounded-md",
-              "bg-[#574840] text-[#FCF8F3]",
+              "bg-header-cta-bg text-header-cta-text",
               "px-6 py-3.5",
               "font-sans text-[12px] font-semibold uppercase tracking-widest",
               "transition-colors duration-200",
-              "hover:bg-[#3F332D]",
+              "hover:bg-header-cta-bg-hover",
             ].join(" ")}
           >
             {siteHeroConfig.primaryCta.label}
@@ -57,12 +57,12 @@ export default function Hero() {
             href={siteHeroConfig.secondaryCta.href}
             className={[
               "inline-flex items-center justify-center rounded-md",
-              "border border-[#FCF8F3]/80 text-[#FCF8F3]",
+              "border border-header-cta-text/80 text-header-cta-text",
               "bg-transparent",
               "px-6 py-3.5",
               "font-sans text-[12px] font-semibold uppercase tracking-widest",
               "transition-colors duration-200",
-              "hover:bg-[#FCF8F3]/10",
+              "hover:bg-header-cta-text/10",
             ].join(" ")}
           >
             {siteHeroConfig.secondaryCta.label}
@@ -72,10 +72,10 @@ export default function Hero() {
             href={siteHeroConfig.tertiaryCta.href}
             className={[
               "font-sans text-[13px] font-medium uppercase tracking-[0.14em]",
-              "text-[#FCF8F3]/85",
-              "underline decoration-[#FCF8F3]/40 decoration-1 underline-offset-8",
+              "text-header-cta-text/85",
+              "underline decoration-header-cta-text/40 decoration-1 underline-offset-8",
               "transition-colors duration-200",
-              "hover:text-[#FCF8F3] hover:decoration-[#FCF8F3]",
+              "hover:text-header-cta-text hover:decoration-header-cta-text",
             ].join(" ")}
           >
             {siteHeroConfig.tertiaryCta.label}
