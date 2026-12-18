@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { siteHeaderConfig } from "@/config/site";
 import Logo from "./Logo";
 import LanguageSwitcher, { type LocaleCode } from "./LanguageSwitcher";
-import { setLocaleCookie, useLocale } from "@/lib/use-locale";
+import { setLocaleCookie, useLocale } from "@/hooks/use-locale";
 
 const SCROLL_THRESHOLD = 8;
 
@@ -14,14 +14,15 @@ function getBrandDescriptor(pathname: string): string {
   if (pathname.startsWith("/services")) {
     return siteHeaderConfig.brand.descriptors.services;
   }
-  if (pathname.startsWith("/training")) {
-    return siteHeaderConfig.brand.descriptors.training;
+  if (pathname.startsWith("/education")) {
+    return siteHeaderConfig.brand.descriptors.education;
   }
   return siteHeaderConfig.brand.descriptors.home;
 }
 
 export default function Header({ adminLink }: { adminLink?: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -30,11 +31,15 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
   const locale = useLocale();
   const handleLocaleChange = (next: LocaleCode) => {
     setLocaleCookie(next);
-    // TODO: когда появится серверный механизм локалей — добавить router.refresh()
-    //       или вызов своего API здесь.
+    // Server components read the locale cookie; refresh so translated server
+    // output (html lang, dynamic pages) reflects the new language.
+    router.refresh();
   };
 
-  // Закрываем меню при смене маршрута
+  // Close the menu when the route changes.
+  // React officially endorses adjusting state during render in response to a
+  // prop change (https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes).
+  // An effect here would trigger react-hooks/set-state-in-effect.
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setIsMenuOpen(false);
@@ -52,7 +57,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsMenuOpen(false);
-        menuTrigger.current?.focus();
+        if (menuTrigger.current?.isConnected) menuTrigger.current.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -62,7 +67,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
   const descriptor = getBrandDescriptor(pathname);
   const hasSolidBackground = isScrolled || isMenuOpen;
 
-  // Один и тот же цвет логотипа для десктопа и мобильного
+  // One logo color for both desktop and mobile headers.
   const logoColorClass = hasSolidBackground
     ? "text-header-ink"
     : "text-header-on-photo drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)]";
@@ -77,7 +82,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
           : "border-transparent bg-transparent",
       ].join(" ")}
     >
-      {/* Верхняя строка — логотип по центру (desktop + tablet) */}
+      {/* Top row — centered logo (desktop + tablet) */}
       <div className="hidden w-full justify-center px-8 pt-6 tablet:flex mb-1">
         <Link
           href={siteHeaderConfig.brand.logo.href}
@@ -94,7 +99,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
         </Link>
       </div>
 
-      {/* Нижняя строка — управление (desktop + tablet) */}
+      {/* Bottom row — controls (desktop + tablet) */}
       <div className="hidden w-full items-center px-8 pb-4 tablet:flex">
         {/* Descriptor */}
         <div className="flex flex-1 items-center ">
@@ -111,7 +116,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
           </span>
         </div>
 
-        {/* Desktop-навигация */}
+        {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center justify-center desktop:flex"
@@ -212,7 +217,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
         </div>
       </div>
 
-      {/* Мобильный хедер — логотип +  [глобус, бургер]  */}
+      {/* Mobile header — logo + [globe, burger] */}
       <div className="flex w-full items-center justify-between px-6 py-4 tablet:hidden">
         <Link
           href={siteHeaderConfig.brand.logo.href}
@@ -241,40 +246,6 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
               menuTrigger.current = event.currentTarget;
               setIsMenuOpen((v) => !v);
             }}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-nav"
-            className="-mr-2 inline-flex h-10 w-10 items-center justify-center text-[#4A3A32]"
-          >
-            <span className="relative block h-4 w-6">
-              <span
-                className={[
-                  "absolute left-0 block h-px w-6 bg-current",
-                  "transition-all duration-300 ease-out",
-                  isMenuOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0",
-                ].join(" ")}
-              />
-              <span
-                className={[
-                  "absolute left-0 top-1/2 block h-px w-6 -translate-y-1/2 bg-current",
-                  "transition-opacity duration-200 ease-out",
-                  isMenuOpen ? "opacity-0" : "opacity-100",
-                ].join(" ")}
-              />
-              <span
-                className={[
-                  "absolute left-0 block h-px w-6 bg-current",
-                  "transition-all duration-300 ease-out",
-                  isMenuOpen
-                    ? "top-1/2 -translate-y-1/2 -rotate-45"
-                    : "bottom-0",
-                ].join(" ")}
-              />
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsMenuOpen((v) => !v)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
@@ -312,7 +283,7 @@ export default function Header({ adminLink }: { adminLink?: ReactNode }) {
         </div>
       </div>
 
-      {/* Выпадающее меню */}
+      {/* Dropdown menu */}
       <div
         id="mobile-nav"
         inert={!isMenuOpen}
