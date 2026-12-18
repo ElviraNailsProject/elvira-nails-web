@@ -48,6 +48,15 @@
   }
 }
 
+/* ───────────────────────
+   Основные цвета секций
+   ─────────────────────── */
+@theme {
+  --color-background-primary: #f7f0e8;
+  --color-background-secondary: #f2ebe3;
+  --color-background-accent: #040303;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

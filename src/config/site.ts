@@ -144,3 +144,94 @@ export const siteWhyElviraConfig = {
     ],
   },
 } as const;
+
+export const siteStudentResultsConfig = {
+  subtitle: "Student Results",
+  title: "From beginner to",
+  titleAccent: "confident nail technician.",
+  statistics: [
+    {
+      value: "10+",
+      label: "Years experience",
+    },
+    {
+      value: "30+",
+      label: "Students trained",
+    },
+    {
+      value: "1:1",
+      label: "Personal education",
+    },
+  ],
+  testimonials: [
+    {
+      id: 1,
+      image: {
+        src: "/images/home/studentResults/studentResult1.webp",
+        alt: "Student work",
+      },
+      quote:
+        "I came in with zero experience and left with a real profession. Elvira teaches with so much patience and precision.",
+      studentName: "Sanne D.",
+      detail: "Graduate — 2024",
+    },
+    {
+      id: 2,
+      image: {
+        src: "/images/home/studentResults/studentResult2.webp",
+        alt: "Student work",
+      },
+      quote:
+        "The one-to-one format changed everything. I actually understood every step, and now I have my own clients.",
+      studentName: "Marta K.",
+      detail: "Now self-employed",
+    },
+    {
+      id: 3,
+      image: {
+        src: "/images/home/studentResults/studentResult3.webp",
+        alt: "Student work",
+      },
+      quote:
+        "It's not a workshop, it's a proper education. Everything from technique to how to build a client base.",
+      studentName: "Iris V.",
+      detail: "Career changer",
+    },
+    {
+      id: 4,
+      image: {
+        src: "/images/home/studentResults/studentResult4.webp",
+        alt: "Student work",
+      },
+      quote:
+        "I came in with zero experience and left with a real profession. Elvira teaches with so much patience and precision.",
+
+      studentName: "Iris V.",
+      detail: "Career changer",
+    },
+    {
+      id: 5,
+      image: {
+        src: "/images/home/studentResults/studentResult5.webp",
+        alt: "Student work",
+      },
+      quote:
+        "The one-to-one format changed everything. I actually understood every step, and now I have my own clients.",
+
+      studentName: "Iris V.",
+      detail: "Career changer",
+    },
+    {
+      id: 6,
+      image: {
+        src: "/images/home/studentResults/studentResult6.webp",
+        alt: "Student work",
+      },
+      quote:
+        "It's not a workshop, it's a proper education. Everything from technique to how to build a client base.",
+      studentName: "Iris V.",
+      detail: "Career changer",
+    },
+  ],
+  icon: "/icons/double-quotes.svg",
+} as const;
