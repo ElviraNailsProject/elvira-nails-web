@@ -2,6 +2,7 @@ import Hero from "../components/home/Hero";
 import Education from "../components/home/Education";
 import TheCoreProgram from "../components/home/TheCoreProgram";
 import WhyElvira from "../components/home/WhyElvira";
+import StudentResults from "../components/home/StudentResults";
 
 export default function HomePage() {
   return (
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Education />
       <TheCoreProgram />
       <WhyElvira />
+      <StudentResults />
 
       {/* Заглушка следующей секции — сюда ведёт "Explore the Course" */}
       <section
