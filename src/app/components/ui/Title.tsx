@@ -24,7 +24,7 @@ export default function Title({
       </p>
       <h2
         className={[
-          `font-cormorant text-[36px] tablet:text-[48px] ${!reduced ? "desktop:text-[60px]" : " "}`,
+          `font-serif text-[36px] tablet:text-[48px] ${!reduced ? "desktop:text-[60px]" : " "}`,
           dark ? "text-[#fdf9fa]" : "text-[#060404]",
           "leading-[1.1] tablet:leading-none",
         ].join(" ")}

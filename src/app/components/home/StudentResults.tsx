@@ -148,7 +148,7 @@ export default function StudentResults() {
 
   return (
     <section
-      className="px-6 py-24 bg-[#F2EBE3] tablet:px-12 tablet:py-32 desktop:px-16"
+      className="px-6 py-24 bg-background-secondary tablet:px-12 tablet:py-32 desktop:px-16"
       aria-label="Student results"
     >
       <div className="mb-16 grid grid-cols-1 gap-12 items-end desktop:grid-cols-12">
@@ -160,13 +160,16 @@ export default function StudentResults() {
           />
         </div>
 
-        <ul className="grid grid-cols-3 gap-6 desktop:col-span-5 reveal">
+        <ul className="grid grid-cols-3 gap-2 desktop:col-span-5 min-[425px]:gap-6 reveal">
           {studentResults.statistics.map(({ value, label }) => (
-            <li key={label} className="pl-4 border-l border-[#D8D0C5]">
+            <li
+              key={label}
+              className="pl-2 border-l border-[#D8D0C5] min-[375px]:pl-4"
+            >
               <p className="font-serif text-[36px] leading-none text-[#815e37] tablet:text-[48px]">
                 {value}
               </p>
-              <p className="mt-2 text-[12px] uppercase tracking-[0.2em] text-[#3c3733]">
+              <p className="mt-2 text-[11px] uppercase tracking-[0.15em] text-[#3c3733] min-[375px]:text-[12px] min-[375px]:tracking-[0.2em]">
                 {label}
               </p>
             </li>
