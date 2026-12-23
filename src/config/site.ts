@@ -144,3 +144,23 @@ export const siteWhyElviraConfig = {
     ],
   },
 } as const;
+
+export const siteAboutConfig = {
+  subtitle: "About",
+  title: "Nail Artist.",
+  titleAccent: "Educator.",
+  titleEnd: "Mentor.",
+  description:
+    "For more than ten years, Elvira has refined a quiet, precise approach to the craft. Today she splits her time between private studio clients in Leiderdorp and mentoring a small number of women through the transition to becoming professional nail technicians.",
+  descriptionSecondary:
+    "Her teaching is calm, personal, and deeply practical — the kind of education that turns curiosity into a career.",
+
+  primaryCta: {
+    label: "Meet Elvira",
+    href: "/about",
+  },
+  image: {
+    src: "/images/home/about/elviraPortrait.webp",
+    alt: "Elvira",
+  },
+} as const;
